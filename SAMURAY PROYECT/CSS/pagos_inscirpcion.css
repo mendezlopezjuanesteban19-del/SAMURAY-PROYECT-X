@@ -1,0 +1,409 @@
+/* ==================== VARIABLES Y RESETS GENERALES ==================== */
+:root {
+    --bg-main: #141414;
+    --bg-card: #2f2f2f;
+    --bg-modal: #1e1e1e;
+    --bg-input: #121212;
+    --bg-img-placeholder: #2a2a2a;
+    
+    --color-text-light: #ffffff;
+    --color-text-muted: #b3b3b3;
+    
+    /* Colores de Marca y Botones */
+    --accent-yellow: #ffe02f;
+    --accent-yellow-hover: #e6c820;
+    --accent-red: #e50914;
+    --accent-red-hover: #b80710;
+    
+    --color-danger: #dc3545;
+    --color-danger-hover: #bd2130;
+    --color-success: #2e7d32;
+    
+    /* Bordes y Sombras */
+    --radius-card: 12px;
+    --radius-btn: 25px;
+    --radius-input: 6px;
+    --shadow-card: 0 4px 15px rgba(0, 0, 0, 0.4);
+    --shadow-modal: 0 8px 20px rgba(0, 0, 0, 0.7);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--color-text-light);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ==================== ENCABEZADO ==================== */
+.header-pagos {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header-pagos h2 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    color: var(--color-text-light);
+}
+
+.header-pagos p {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* ==================== BANNER / TARJETA DE SUSCRIPCIÓN ACTIVA ==================== */
+#contenedor-suscripcion {
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.tarjeta-suscripcion {
+    background-color: var(--bg-card);
+    border-left: 6px solid var(--color-success);
+    border-radius: var(--radius-card);
+    padding: 20px 25px;
+    box-shadow: var(--shadow-card);
+    text-align: left;
+}
+
+.tarjeta-suscripcion h3 {
+    margin-top: 0;
+    color: var(--color-text-light);
+    font-size: 1.3rem;
+}
+
+.tarjeta-suscripcion p {
+    margin: 6px 0;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+/* Botón Cancelar específico de la tarjeta activa */
+.tarjeta-suscripcion .btn-cancelar-inscripcion {
+    margin-top: 15px;
+    background-color: var(--color-danger);
+    color: var(--color-text-light);
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--radius-btn);
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.tarjeta-suscripcion .btn-cancelar-inscripcion:hover {
+    background-color: var(--color-danger-hover);
+}
+
+.tarjeta-suscripcion .btn-cancelar-inscripcion:active {
+    transform: scale(0.98);
+}
+
+.mensaje-bienvenida {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: var(--radius-input);
+    text-align: center;
+    color: var(--color-text-muted);
+    border: 1px dashed #444;
+}
+
+/* ==================== CATÁLOGO DE PLANES (GRID) ==================== */
+.planes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.card-plan {
+    color: var(--color-text-light);
+    background-color: var(--bg-card);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-plan:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+}
+
+.img-container {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background-color: var(--bg-img-placeholder);
+}
+
+.img-plan {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.info-plan {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.info-plan h4 {
+    margin: 0 0 8px 0;
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+}
+
+.info-plan h5 {
+    margin: 0 0 15px 0;
+    font-weight: normal;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
+
+.info-plan .precio {
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.info-plan .precio span {
+    font-weight: bold;
+    color: var(--accent-yellow);
+    font-size: 1.1rem;
+}
+
+.card-plan .btn-inscribirse {
+    border: 2px solid #525151;
+    font-size: 14px;
+    font-weight: bold;
+    min-width: 130px;
+    padding: 8px 18px;
+    border-radius: var(--radius-btn);
+    background-color: var(--accent-yellow);
+    color: #000000;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.card-plan .btn-inscribirse:hover:not(:disabled) {
+    background-color: var(--accent-yellow-hover);
+    transform: scale(1.03);
+}
+
+.card-plan .btn-inscribirse:disabled {
+    background-color: #555 !important;
+    color: #aaa !important;
+    cursor: not-allowed;
+    border-color: #444 !important;
+    opacity: 0.7;
+}
+
+/* ==================== MODAL DE PASARELA DE PAGO ==================== */
+.modal-pago {
+    display: none;
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-contenido {
+    background: var(--bg-modal);
+    color: var(--color-text-light);
+    padding: 25px;
+    border-radius: var(--radius-card);
+    width: 90%;
+    max-width: 420px;
+    box-shadow: var(--shadow-modal);
+    border: 1px solid #333;
+}
+
+.modal-contenido h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: var(--accent-red);
+    font-size: 1.4rem;
+}
+
+.modal-precio-destacado {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: var(--accent-yellow);
+}
+
+.metodos-pago {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0 20px 0;
+}
+
+.btn-metodo {
+    flex: 1;
+    padding: 10px;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    color: var(--color-text-light);
+    border-radius: var(--radius-input);
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.btn-metodo.activo {
+    border-color: var(--accent-red);
+    background: #333;
+    color: #fff;
+    box-shadow: 0 0 8px rgba(229, 9, 20, 0.4);
+}
+
+.campo-pago {
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.campo-pago label {
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: var(--color-text-muted);
+}
+
+.campo-pago input {
+    padding: 10px;
+    border-radius: var(--radius-input);
+    border: 1px solid #444;
+    background: var(--bg-input);
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.campo-pago input:focus {
+    border-color: var(--accent-red);
+}
+
+.grupo-doble {
+    display: flex;
+    gap: 10px;
+}
+
+.grupo-doble .campo-pago {
+    flex: 1;
+}
+
+.acciones-modal {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-confirmar {
+    background: var(--accent-red);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: var(--radius-input);
+    flex: 1;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.btn-confirmar:hover {
+    background: var(--accent-red-hover);
+}
+
+/* Botón Cancelar del Modal */
+.acciones-modal .btn-cancelar {
+    background: #444;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: var(--radius-input);
+    flex: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.acciones-modal .btn-cancelar:hover {
+    background: #555;
+}
+
+/* Botón principal estilo dorado */
+.btn-seleccionar {
+    background-color: #f1c40f; /* Amarillo/Dorado del precio */
+    color: #1a1a1a; /* Texto oscuro para buen contraste */
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Efecto al pasar el cursor (hover) */
+.btn-seleccionar:hover {
+    background-color: #d4ac0d; /* Dorado un poco más oscuro */
+    transform: translateY(-2px);
+}
+
+/* Efecto al hacer clic */
+.btn-seleccionar:active {
+    transform: translateY(0);
+}
+
+.header-acciones {
+    margin-bottom: 15px;
+}
+
+.btn-volver-inicio {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: transparent;
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-volver-inicio:hover {
+    background-color: #333;
+    color: #fff;
+    border-color: #333;
+}

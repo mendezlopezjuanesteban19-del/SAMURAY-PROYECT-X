@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samuray Proyect - Pagos e Inscripción</title>
+    
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="/SAMURAY PROYECT/CSS/pagos_inscirpcion.css">
+    
+    <!-- Librería jsPDF para generación de comprobantes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <main class="container">
+        <!-- Botón para regresar al inicio -->
+        <div class="header-acciones">
+            <a href="index.html" class="btn-volver-inicio">
+                &larr; Volver al Inicio
+            </a>
+        </div>
+
+        <header class="header-pagos">
+            <h2>Pago de Inscripción</h2>
+            <p>Selecciona el programa al que deseas inscribirte</p>
+        </header>
+        
+        <!-- Banner/Contenedor dinámico de suscripción activa -->
+        <section id="contenedor-suscripcion"></section>
+
+        <!-- Catálogo de Planes -->
+        <section class="planes-grid">
+            
+            <!-- Plan 1: Iniciación -->
+            <article class="card-plan iniciacion">
+                <div class="img-container">
+                    <img class="img-plan" src="../IMAGENES/iniciacion_revolucion_x.jpeg" alt="Clases de Iniciación">
+                </div>
+                <div class="info-plan">
+                    <h4>INICIACIÓN</h4>
+                    <h5>Horarios: 8:00 pm a 9:00 pm || Lunes a Viernes</h5>
+                    <p class="precio">Costo de mensualidad: <span>$75.000 COP</span></p>
+                    <button class="btn-seleccionar" data-plan="INICIACIÓN" data-precio="75000" onclick="abrirModalPago(this)">
+                        Inscribirme en Iniciación
+                    </button>
+                </div>
+            </article>
+
+            <!-- Plan 2: Intermedio / Avanzado -->
+            <article class="card-plan intermedio">
+                <div class="img-container">
+                    <img class="img-plan" src="../IMAGENES/evento_livitv.jpeg" alt="Clases Intermedio y Avanzado">
+                </div>
+                <div class="info-plan">
+                    <h4>INT / AVANZADO</h4>
+                    <h5>Horarios: 7:00 pm a 8:00 pm || Lunes a Viernes</h5>
+                    <p class="precio">Costo de mensualidad: <span>$118.000 COP</span></p>
+                    <button class="btn-seleccionar" data-plan="INT / AVANZADO" data-precio="118000" onclick="abrirModalPago(this)">
+                        Inscribirme en Intermedio/Avanzado
+                    </button>
+                </div>
+            </article>
+
+            <!-- Plan 3: Kids -->
+            <article class="card-plan kids">
+                <div class="img-container">
+                    <img class="img-plan" src="../IMAGENES/camisa_amarilla.jpeg" alt="Clases Kids">
+                </div>
+                <div class="info-plan">
+                    <h4>KIDS</h4>
+                    <h5>Horarios: 6:00 pm a 7:00 pm || Lunes a Viernes</h5>
+                    <p class="precio">Costo de mensualidad: <span>$15.000 COP</span></p>
+                    <button class="btn-seleccionar" data-plan="KIDS" data-precio="15000" onclick="abrirModalPago(this)">
+                        Inscribirme en KIDS
+                    </button>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- MODAL DE PASARELA DE PAGO -->
+    <div class="modal-pago" id="modalPago" role="dialog" aria-modal="true" style="display: none;">
+        <div class="modal-contenido">
+            <h3 id="modal-titulo">Pasarela de Pago</h3>
+            <p id="modal-precio" class="modal-precio-destacado"></p>
+
+            <label>Selecciona Método de Pago:</label>
+            <div class="metodos-pago">
+                <button type="button" class="btn-metodo activo" id="btn-nequi" onclick="seleccionarMetodo('Nequi')">Nequi</button>
+                <button type="button" class="btn-metodo" id="btn-tarjeta" onclick="seleccionarMetodo('Tarjeta')">Tarjeta</button>
+            </div>
+
+            <!-- Formulario Dinámico -->
+            <form id="form-pago" onsubmit="ejecutarTransaccion(event)">
+                <div class="campo-pago">
+                    <label for="nombre-titular">Nombre Completo:</label>
+                    <input type="text" id="nombre-titular" required >
+                </div>
+
+                <!-- Campos específicos Nequi -->
+                <div id="campos-nequi">
+                    <div class="campo-pago">
+                        <label for="telefono-nequi">Número Nequi:</label>
+                        <input type="tel" id="telefono-nequi" placeholder="300 000 0000">
+                    </div>
+                </div>
+
+                <!-- Campos específicos Tarjeta -->
+                <div id="campos-tarjeta" style="display: none;">
+                    <div class="campo-pago">
+                        <label for="num-tarjeta">Número de Tarjeta:</label>
+                        <input type="text" id="num-tarjeta" placeholder="4000 1234 5678 9010">
+                    </div>
+                    <div class="grupo-doble">
+                        <div class="campo-pago">
+                            <label for="exp-tarjeta">Vencimiento:</label>
+                            <input type="text" id="exp-tarjeta" placeholder="MM/AA">
+                        </div>
+                        <div class="campo-pago">
+                            <label for="cvv-tarjeta">CVV:</label>
+                            <input type="password" id="cvv-tarjeta" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acciones-modal">
+                    <button type="button" class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+                    <button type="submit" class="btn-confirmar">Pagar y Generar Factura</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Scripts de la página -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="JS/auth.js"></script>
+    <script src="JS/factura.js"></script>
+    <script src="JS/pagos_inscripcion.js"></script>
+</body>
+</html>

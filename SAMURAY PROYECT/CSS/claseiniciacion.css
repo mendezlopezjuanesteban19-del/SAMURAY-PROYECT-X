@@ -1,0 +1,342 @@
+body{
+    background-color: gray;
+    
+}
+
+.container{
+    width: auto;
+    height: auto;
+    justify-self: center;
+}
+
+.imagen{
+    
+    margin-top: 5%;
+    margin-bottom: 5%;
+    border-radius: 15px;
+    width: 250px;
+    height: 250px;
+    display: flex;
+    justify-self: center;
+}
+
+.presentacion{
+    margin-top: 10%;
+    margin-bottom: 10%;
+    justify-items: center;
+}
+
+.presentacion button{
+    width: 370px;
+    height: 45px;
+    border-radius: 15px;
+}
+
+.imagen img{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+}
+
+.container .enlace-web{
+    background-color: transparent;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    box-sizing: border-box;
+    justify-self: center;
+}
+
+
+.container .enlace-web .programadas{
+    background-color: rgb(255, 224, 47);
+    align-items: center;
+    width: 150px;
+    height: 40px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    box-sizing: border-box;
+    justify-self: end;
+}
+
+.container .enlace-web .int_avanzado{
+    background-color: rgb(255, 224, 47);
+    align-items: center;
+    width: 150px;
+    height: 40px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    box-sizing: border-box;
+    justify-self: end;
+}
+
+.container .enlace-web .iniciacion{
+    background-color: rgb(255, 224, 47);
+    align-items: center;
+    width: 150px;
+    height: 40px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    box-sizing: border-box;
+    justify-self: end;
+}
+
+.container .enlace-web .cuenta{
+    background-color: rgb(255, 224, 47);
+    align-items: center;
+    width: 150px;
+    height: 40px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    box-sizing: border-box;
+    justify-self: end;
+}
+
+.container .enlace-web .login{
+    justify-self: start;
+    background-color: rgb(255, 224, 47);
+    align-items: center;
+    width: 85px;
+    height: 40px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    box-sizing: border-box;
+    justify-self: end;
+}
+
+
+
+
+
+.container .enlace-web a{
+    color: transparent;
+    justify-self: center;
+    align-items: center;
+    width: 170px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.container .footer{
+    color: white;
+    background-color: rgb(45, 42, 42);
+    width: 225vh;
+    height: 45vh;
+}
+
+.container .footer  h4{
+    color: white;
+    justify-self: center;
+}
+
+.container .footer .enlace a{
+    color: white;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    
+}
+
+.container .footer .social-networks a{
+    margin-left: 15px;
+    margin-right: 15px;
+    justify-items: center;
+    color: white;
+}
+
+.container .footer p{
+    color: white;
+    display: flex;
+    justify-self: center;
+    justify-items: end;
+}
+
+.container .redes{
+    border: 2px solid red;
+}
+
+.container .redes h5{
+    color: white;
+}
+
+.container .redes .enlace{
+    color: white;
+}
+
+.container .redes .social-networks{
+    color: rgb(21, 202, 234);
+}
+
+.container .presentacion{
+    margin-top: 15px;
+    margin-bottom: 15px;
+    flex-direction: column;
+    justify-self: center;
+    display: flex;
+    justify-content: center;
+}
+
+.container .presentacion .pagos{
+    align-items: center;
+    justify-self: center;
+    width: 250px;
+    margin-left: 260px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    background-color: rgb(255, 224, 47);
+}
+
+.container .VIDEO1{
+    
+    transition: 2.0s;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-left: 300px;
+    margin-right: -200px;
+    width: 195px;
+    height: 350px;
+    border-radius: 15px;
+    border: 5px solid aquamarine;
+    flex-direction: row;
+    display: flex;
+    justify-content: center;
+    justify-self: center;
+    justify-items: center;
+}
+
+.container .VIDEO2{
+    border: 2px solid red;
+    transition: 2.0s;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-left: -300px;
+    margin-right: 300px;
+    width: 195px;
+    height: 350px;
+    border-radius: 15px;
+    border: 5px solid aquamarine;
+    flex-direction: row;
+    display: flex;
+    justify-content: center;
+    justify-self: center;
+    justify-items: center;
+}
+
+.container .VIDEO3{
+    border: 2px solid red;
+    transition: 2.0s;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-left: 300px;
+    margin-right: -300px;
+    width: 195px;
+    height: 350px;
+    border-radius: 15px;
+    border: 5px solid aquamarine;
+    flex-direction: row;
+    display: flex;
+    justify-content: center;
+    justify-self: center;
+    justify-items: center;
+}
+
+.container .VIDEO-1{
+    border: 2px solid red;
+    transition: 0.5s;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-block-start: 10%;
+    margin-left: -400px;
+    margin-right: 300px;
+    margin-block-end: 10%;
+    width: 195px;
+    height: 350px;
+    border-radius: 15px;
+    border: 5px solid aquamarine;
+    flex-direction: row;
+    display: flex;
+    justify-content: center;
+    justify-self: center;
+    justify-items: center;
+}
+
+.container .presentacion h6{
+    justify-self: center;
+    flex-direction: row;
+    display: flex;
+    justify-content: center;
+}
+
+.container .presentacion p{
+    width: 150px;
+    background-color: azure;
+    justify-self: center;
+    display: flex;
+    justify-content: center;
+}
+
+
+.user-menu-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background-color: #ffffff;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            z-index: 1000;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .dropdown-menu a, .dropdown-menu button {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .dropdown-menu a:hover, .dropdown-menu button:hover {
+            background-color: #f1f1f1;
+            color: #000;
+        }
+
+        .dropdown-menu .btn-logout {
+            color: #d9534f;
+            border-top: 1px solid #eee;
+        }
+
+        .dropdown-menu .btn-logout:hover {
+            background-color: #fdf2f2;
+        }
+
+        /* Clase dinámica para mostrar el menú desplegable */
+        .show {
+            display: block !important;
+        }
