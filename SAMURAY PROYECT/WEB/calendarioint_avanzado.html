@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de Clases</title>
+    <style>
+        * { 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+        }
+        
+        body { 
+            background-color: #121212; 
+            color: #fff; 
+            padding: 20px; 
+        }
+        
+        .calendar-container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            background: #1e1e1e; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5); 
+            padding: 20px; 
+        }
+        
+        .calendar-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 20px; 
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .calendar-header h2 { 
+            font-size: 1.5rem; 
+            color: #fff; 
+            text-transform: capitalize;
+        }
+        
+        .controls { 
+            display: flex; 
+            gap: 10px; 
+            align-items: center; 
+        }
+        
+        select, button { 
+            padding: 8px 14px; 
+            border-radius: 6px; 
+            border: 1px solid #444; 
+            background: #2a2a2a; 
+            color: #fff; 
+            cursor: pointer; 
+            font-size: 0.9rem;
+        }
+        
+        button.btn-nav { 
+            background: rgb(255, 224, 47); 
+            color: #000; 
+            border: none; 
+            font-weight: bold; 
+        }
+        
+        button.btn-nav:hover { 
+            background: rgb(230, 200, 40); 
+        }
+
+        .weekdays { 
+            display: grid; 
+            grid-template-columns: repeat(7, 1fr); 
+            text-align: center; 
+            font-weight: bold; 
+            background: #2a2a2a; 
+            padding: 12px 0; 
+            border-radius: 6px 6px 0 0; 
+            color: rgb(255, 224, 47);
+        }
+        
+        .days-grid { 
+            display: grid; 
+            grid-template-columns: repeat(7, 1fr); 
+            border-left: 1px solid #333; 
+            border-bottom: 1px solid #333; 
+        }
+        
+        .day-cell { 
+            min-height: 110px; 
+            border-right: 1px solid #333; 
+            border-top: 1px solid #333; 
+            padding: 6px; 
+            background: #141414; 
+            position: relative; 
+        }
+        
+        .day-cell.empty { 
+            background: #0a0a0a; 
+        }
+        
+        .day-number { 
+            font-size: 0.85rem; 
+            font-weight: bold; 
+            color: #888; 
+            margin-bottom: 6px; 
+        }
+
+        .class-card { 
+            background: #0284c7; 
+            color: #fff; 
+            padding: 6px 8px; 
+            border-radius: 4px; 
+            font-size: 0.75rem; 
+            margin-bottom: 4px; 
+            cursor: pointer; 
+            transition: transform 0.15s, background 0.15s; 
+            border-left: 3px solid rgb(255, 224, 47);
+        }
+        
+        .class-card:hover { 
+            transform: scale(1.02); 
+            background: #0369a1; 
+        }
+        
+        .class-time { 
+            font-weight: bold; 
+            color: rgb(255, 224, 47); 
+            margin-bottom: 2px;
+        }
+
+        /* Ventana Modal de Detalle */
+        .modal { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.8); 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 1000;
+        }
+        
+        .modal-content { 
+            background: #222; 
+            color: #fff; 
+            padding: 25px; 
+            border-radius: 8px; 
+            width: 350px; 
+            position: relative; 
+            border: 1px solid #444; 
+        }
+        
+        .close-btn { 
+            position: absolute; 
+            top: 10px; 
+            right: 15px; 
+            font-size: 1.4rem; 
+            cursor: pointer; 
+            color: #aaa; 
+        }
+        
+        .close-btn:hover { 
+            color: #fff; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="calendar-container">
+    <div class="calendar-header">
+        <div class="controls">
+            <button id="prevMonth" class="btn-nav">&lt;</button>
+            <h2 id="monthYearText"></h2>
+            <button id="nextMonth" class="btn-nav">&gt;</button>
+        </div>
+        
+        <!-- Selector de Grupo / Perfil -->
+        <div class="controls">
+            <label for="grupoSelect">Ver Grupo:</label>
+            <select id="grupoSelect">
+                <option value="kids">Kids</option>
+                <option value="iniciacion">Iniciación</option>
+                <option value="intermedio/avanzado">Intermedio / Avanzado</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="weekdays">
+        <div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div>
+    </div>
+    <div class="days-grid" id="daysGrid"></div>
+</div>
+
+<!-- Modal para ver el detalle de la reunión/clase -->
+<div class="modal" id="classModal">
+    <div class="modal-content">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <h3 id="modalTitle" style="margin-bottom: 12px; color: rgb(255, 224, 47);"></h3>
+        <p style="margin-bottom: 8px;"><strong>Fecha:</strong> <span id="modalDate"></span></p>
+        <p style="margin-bottom: 8px;"><strong>Horario:</strong> <span id="modalTime"></span></p>
+        <p style="margin-bottom: 8px;"><strong>Lugar/Aula:</strong> <span id="modalRoom"></span></p>
+        <p style="margin-bottom: 8px;"><strong>Grupo:</strong> <span id="modalGroup" style="text-transform: capitalize;"></span></p>
+    </div>
+</div>
+
+
+
+    <!-- Scripts de la página -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="JS/auth.js"></script>
+    <script src="JS/calendario.js"></script>
+    <script src="JS/calendario_grupos.js"></script>
+</body>
+</html>

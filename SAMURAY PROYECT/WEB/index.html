@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/SAMURAY PROYECT/CSS/index.css">
+    <title>Samuray Proyect</title>
+    
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Navegación Principal -->
+        <nav class="enlace-web">
+            <a href="clasesprogramadas.html"><button>Clases Programadas</button></a>
+            <a href="clasesint_avanzado.html"><button>Clases Int/Avanzado</button></a>
+            <a href="clasesiniciacion.html"><button>Clases Iniciación</button></a> 
+            <a href="#tienda"><button>Tienda</button></a>
+            
+            <div class="user-menu-container">
+                <div class="dropdown-menu" id="menu-desplegable"></div>
+            </div>
+
+            <a href="registro_inicio.html" id="link-login">
+                <button class="login" id="btn-login">Login</button>
+            </a>
+        </nav>
+
+        <!-- Titular e Imagen Principal -->
+        <h2 class="title-main">¡Bienvenidos a todos los bailarines de SAMURAY PROYECT!</h2>
+        <img class="imagen-banner" src="/SAMURAY PROYECT/IMAGENES/grupo.JPG" alt="Samuray Proyect Banner">
+
+        <!-- Sección: Clases Programadas -->
+        <section class="section-card">
+            <h2>Clases Programadas</h2>
+            <h3>DESCRIPCIÓN</h3>
+            <p>Estos talleres te sirven para tener herramientas de crecimiento y técnica.</p>
+            
+            <div class="grid-videos">
+                <video controls><source src="/SAMURAY PROYECT/VIDEOS/WhatsApp Video 2026-08-23 at 8.44.40 PM.mp4" type="video/mp4"></video>
+                <video controls><source src="/SAMURAY PROYECT/VIDEOS/WhatsApp Video 2026-08-23 at 8.43.51 PM.mp4" type="video/mp4"></video>
+                <video controls><source src="/SAMURAY PROYECT/VIDEOS/WhatsApp Video 2026-08-23 at 8.43.17 PM.mp4" type="video/mp4"></video>
+                <video controls><source src="/SAMURAY PROYECT/VIDEOS/WhatsApp Video 2026-08-11 at 10.16.31 AM.mp4" type="video/mp4"></video>
+            </div>
+
+            <a href="clasesprogramadas.html"><button class="btn-action">Ver Clases Programadas</button></a>
+        </section>
+
+        <!-- Sección: Intermedio / Avanzado -->
+        <section class="section-card">
+            <h2>Intermedio / Avanzado</h2>
+            <img src="/SAMURAY PROYECT/IMAGENES/evento_livitv.jpeg" class="media-img" alt="Intermedio y Avanzado">
+            <a href="clasesint_avanzado.html"><button class="btn-action">Ver Clases Intermedio / Avanzado</button></a>
+        </section>
+
+        <!-- Sección: Iniciación -->
+        <section class="section-card">
+            <h2>Iniciación</h2>
+            <img src="/SAMURAY PROYECT/IMAGENES/iniciacion_revolucion_x.jpeg" class="media-img" alt="Iniciacion">
+            <a href="clasesiniciacion.html"><button class="btn-action">Ver Clases Iniciación</button></a>
+        </section>
+
+        <!-- NAVEGABLE O DIRECTA: Sección Tienda de Productos -->
+        <section class="section-card" id="tienda">
+            <h2>Tienda Oficial</h2>
+            <p>Lleva el estilo de Samuray Proyect a todos tus ensayos con nuestro merch oficial.</p>
+
+            <div class="grid-tienda">
+                <!-- Producto 1 -->
+                <div class="producto-card">
+                    <img src="/SAMURAY PROYECT/IMAGENES/Samuray.jpg" alt="Camiseta Oficial">
+                    <h4>Chaleco</h4>
+                    <span class="precio">$60.000 COP</span>
+                    <button class="btn-comprar" data-producto="Chaleco" data-precio="60000">Comprar</button>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="producto-card">
+                    <img src="/SAMURAY PROYECT/IMAGENES/Samuray.jpg" alt="Hoodie Oversize">
+                    <h4>Buso</h4>
+                    <span class="precio">$80.000 COP</span>
+                    <button class="btn-comprar" data-producto="Buso" data-precio="80000">Comprar</button>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="producto-card">
+                    <img src="/SAMURAY PROYECT/IMAGENES/Samuray.jpg" alt="Gorra Urbana">
+                    <h4>Gorra Samuray Edition</h4>
+                    <span class="precio">$45.000 COP</span>
+                    <button class="btn-comprar" data-producto="Gorra Samuray Edition" data-precio="45000">Comprar</button>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="producto-card">
+                    <img src="/SAMURAY PROYECT/IMAGENES/Samuray.jpg" alt="Pantalón Jogger">
+                    <h4>Sudadera negra y estampada</h4>
+                    <span class="precio">$75.000 COP</span>
+                    <button class="btn-comprar" data-producto="Sudadera negra y estampada" data-precio="75000">Comprar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <div class="presentacion">
+            <p>Esperamos que esta página te ayude a solucionar tus dudas de la academia. ¡Nos encanta tenerte con nosotros!</p>
+            <a href="pagos_inscripcion.html"><button class="btn-cta">¡INSCRÍBETE A NUESTRAS CLASES!</button></a>
+        </div>
+
+        <!-- Pie de página -->
+        <footer class="footer">
+            <h4>SAMURAY PROYECT</h4>
+            <div class="redes">
+                <ul class="enlace">
+                    <h5>Navegación</h5>
+                    <li><a href="clasesprogramadas.html">Clases Programadas</a></li>
+                    <li><a href="clasesint_avanzado.html">Clases Int/Avanzado</a></li>
+                    <li><a href="clasesiniciacion.html">Clases Iniciación</a></li>
+                    <li><a href="#tienda">Tienda</a></li>
+                </ul>
+                <div class="social-networks">
+                    <h5>Redes Sociales</h5>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/academiasamurayprojectx?stkn=cWV3eHZvcDludnBw" target="_blank"><ion-icon name="logo-instagram"></ion-icon></a>
+                        <a href="https://www.facebook.com/share/1Hjdu64DuZ/" target="_blank"><ion-icon name="logo-facebook"></ion-icon></a>
+                        <a href="https://wa.me/573197833847" target="_blank"><ion-icon name="logo-whatsapp"></ion-icon></a>
+                        <a href="https://www.tiktok.com/@samurayprojectx?_r=1&_t=ZS-998Am6iUM6u" target="_blank"><ion-icon name="logo-tiktok"></ion-icon></a>
+                    </div>
+                </div>
+            </div>
+            <p class="copyright">&#169; 2026 Samuray Proyect. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <!-- Modal de pago de la tienda -->
+    <div class="modal-tienda" id="modalTienda" role="dialog" aria-modal="true" aria-labelledby="tienda-titulo" style="display: none;">
+        <div class="modal-tienda-contenido">
+            <h3 id="tienda-titulo">Comprar producto</h3>
+            <p id="tienda-resumen" class="tienda-resumen"></p>
+
+            <label class="tienda-label">Método de pago:</label>
+            <div class="metodos-pago">
+                <button type="button" class="btn-metodo activo" id="tienda-btn-nequi" data-metodo="Nequi">Nequi</button>
+                <button type="button" class="btn-metodo" id="tienda-btn-tarjeta" data-metodo="Tarjeta">Tarjeta</button>
+            </div>
+
+            <form id="form-tienda" novalidate>
+                <div class="campo-pago">
+                    <label for="tienda-nombre">Nombre completo:</label>
+                    <input type="text" id="tienda-nombre" required placeholder="Ej. Juan Pérez">
+                </div>
+                <div class="campo-pago">
+                    <label for="tienda-correo">Correo para el recibo:</label>
+                    <input type="email" id="tienda-correo" required placeholder="correo@ejemplo.com">
+                    <small>Se llena con el correo de tu cuenta; puedes cambiarlo.</small>
+                </div>
+
+                <div id="tienda-campos-nequi">
+                    <div class="campo-pago">
+                        <label for="tienda-nequi">Número Nequi:</label>
+                        <input type="tel" id="tienda-nequi" inputmode="numeric" placeholder="300 000 0000">
+                    </div>
+                </div>
+
+                <div id="tienda-campos-tarjeta" style="display: none;">
+                    <div class="campo-pago">
+                        <label for="tienda-tarjeta">Número de tarjeta:</label>
+                        <input type="text" id="tienda-tarjeta" inputmode="numeric" autocomplete="cc-number" placeholder="4000 1234 5678 9010">
+                    </div>
+                    <div class="grupo-doble">
+                        <div class="campo-pago">
+                            <label for="tienda-exp">Vencimiento:</label>
+                            <input type="text" id="tienda-exp" autocomplete="cc-exp" placeholder="MM/AA">
+                        </div>
+                        <div class="campo-pago">
+                            <label for="tienda-cvv">CVV:</label>
+                            <input type="password" id="tienda-cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+
+                <p class="tienda-error" id="tienda-error" role="alert"></p>
+
+                <div class="acciones-modal">
+                    <button type="button" class="btn-cancelar" id="tienda-cancelar">Cancelar</button>
+                    <button type="submit" class="btn-confirmar" id="tienda-pagar">Pagar y generar factura</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Scripts de la página -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="JS/auth.js"></script>
+    <script src="JS/navbar.js"></script>
+    <script src="JS/factura.js"></script>
+    <script src="JS/tienda.js"></script>
+</body>
+</html>

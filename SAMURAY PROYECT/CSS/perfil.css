@@ -1,0 +1,148 @@
+/* ==========================================
+   SAMURAY PROYECT - Estilos Selección de Perfil
+   ========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121212;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    padding: 40px 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+}
+
+/* Header */
+.perfil-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.perfil-header h1 {
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.perfil-header p {
+    color: #aaa;
+    font-size: 0.95rem;
+}
+
+/* Secciones */
+.perfiles-section {
+    margin-bottom: 30px;
+}
+
+.perfiles-section:last-child {
+    margin-bottom: 0;
+}
+
+.perfiles-section h2 {
+    font-size: 1.2rem;
+    color: #e50914; /* Color rojo de acento */
+    border-bottom: 2px solid #333;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Grilla de Botones */
+.grid-perfiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
+}
+
+.grid-perfiles a {
+    text-decoration: none;
+    width: 100%;
+}
+
+/* Botones Base */
+.btn-perfil {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    color: black;
+    background-color:rgb(255, 224, 47);
+    border: 1px solid #444;
+}
+
+/* Animación y Hover de Botones */
+.btn-perfil:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Estilos Específicos por Tipo de Perfil */
+.btn-admin {
+    background: linear-gradient(135deg, #f8c859, #9a0007);
+    border: none;
+}
+
+.btn-admin:hover {
+    background: linear-gradient(135deg, #e53935, #b71c1c);
+}
+
+.btn-instructor {
+    background: linear-gradient(135deg, #f8c859, #9a0007);
+    border: 1px solid #555;
+}
+
+.btn-instructor:hover {
+    background: linear-gradient(135deg, #f8c859, #9a0007);
+    border-color: #e50914;
+}
+
+.btn-estudiante {
+    background: linear-gradient(135deg, #f8c859, #9a0007);
+    border: 1px solid #3a3a3a;
+}
+
+.btn-estudiante:hover {
+    background: linear-gradient(135deg, #f8c859, #9a0007);
+    color: #e50914;
+    border-color: #e50914;
+}
+
+/* Diseño Responsivo */
+@media (max-width: 600px) {
+    .container {
+        padding: 25px 15px;
+    }
+
+    .perfil-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .grid-perfiles {
+        grid-template-columns: 1fr;
+    }
+}
