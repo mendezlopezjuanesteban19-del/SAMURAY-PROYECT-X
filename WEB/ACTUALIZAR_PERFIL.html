@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/CSS/actualizar_perfil.css">
+    <title>Actualizar perfil - Samuray Project X</title>
+</head>
+<body>
+    <h1>Actualización de datos</h1>
+    <img src="/IMAGENES/Samuray.jpg" alt="Imagen de perfil" class="imagen-perfil">
+    <p id="perfil-rol" style="text-align:center"></p>
+    <form id="form-actualizar-perfil">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" required><br><br>
+
+        <label for="correo">Correo:</label>
+        <input type="email" id="correo" name="correo" required><br><br>
+
+        <label for="telefono">Teléfono:</label>
+        <input type="tel" id="telefono" name="telefono"><br><br>
+
+        <label for="contraseña">Contraseña:</label>
+        <input type="password" id="contraseña" name="contraseña" minlength="6" autocomplete="new-password" placeholder="Dejar vacío para no cambiarla"><br><br>
+
+        <input type="submit" value="Actualizar">
+        <p>Volver al <br> <a href="index.html">Inicio</a></p>
+    </form>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="JS/auth.js"></script>
+    <script src="JS/notificaciones.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const usuario = protegerPagina(['admin', 'profesor', 'estudiante']);
+            if (!usuario) return;
+
+            setTexto('perfil-rol', `Rol: ${(usuario.rol || '').toUpperCase()}`);
+
+            try {
+                const respuesta = await fetchConAuth(`${AUTH_API_BASE}/perfil`);
+                const perfil = await respuesta.json();
+
+                document.getElementById('nombre').value = perfil.nombre || '';
+                document.getElementById('correo').value = obtenerCorreo(perfil);
+                document.getElementById('telefono').value = perfil.telefono || '';
+            } catch (error) {
+                await alertaError('No se pudieron cargar los datos', error.message);
+            }
+        });
+
+        document.getElementById('form-actualizar-perfil').addEventListener('submit', async event => {
+            event.preventDefault();
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const correo = document.getElementById('correo').value.trim().toLowerCase();
+            const telefono = document.getElementById('telefono').value.trim();
+            const contraseña = document.getElementById('contraseña').value;
+
+            if (!nombre || !correo) {
+                await alertaAdvertencia('Datos incompletos', 'Completa el nombre y el correo.');
+                return;
+            }
+
+            if (contraseña && contraseña.length < 6) {
+                await alertaAdvertencia('Contraseña inválida', 'La contraseña debe tener al menos 6 caracteres.');
+                return;
+            }
+
+            const boton = event.submitter;
+            boton.disabled = true;
+
+            try {
+                const respuesta = await fetchConAuth(`${AUTH_API_BASE}/perfil`, {
+                    method: 'PUT',
+                    body: JSON.stringify({
+                        nombre,
+                        correo,
+                        telefono: telefono || null,
+                        contraseña: contraseña || null
+                    })
+                });
+                const resultado = await respuesta.json();
+
+                guardarSesion(resultado.token, resultado.usuario);
+                await alertaExito('Perfil actualizado', 'Tus datos fueron guardados correctamente.');
+
+                const usuario = resultado.usuario;
+                if (usuario.rol === 'admin') {
+                    window.location.href = 'perfil_admin.html';
+                } else if (usuario.rol === 'profesor') {
+                    window.location.href = 'perfil_instructor.html';
+                } else {
+                    try {
+                        const suscripcionRespuesta = await fetchConAuth(
+                            `${AUTH_API_BASE}/suscripcion-activa/${usuario.id}`
+                        );
+                        const suscripcion = await suscripcionRespuesta.json();
+                        const perfiles = {
+                            'INICIACIÓN': 'perfil_estudiante_iniciacion.html',
+                            'INT / AVANZADO': 'perfil_estudiante_Int_Avanzado.html',
+                            'KIDS': 'perfil_kids.html'
+                        };
+                        window.location.href = suscripcion.tiene_suscripcion
+                            ? (perfiles[suscripcion.plan_nombre] || 'perfil_estudiante_iniciacion.html')
+                            : 'pagos_inscripcion.html';
+                    } catch (error) {
+                        window.location.href = 'pagos_inscripcion.html';
+                    }
+                }
+            } catch (error) {
+                await alertaError('No se pudo actualizar', error.message);
+            } finally {
+                boton.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

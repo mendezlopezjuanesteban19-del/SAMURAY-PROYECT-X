@@ -1,0 +1,251 @@
+/* ==================== CONFIGURACIÓN BÁSICA Y RESETEO ==================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #121212;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Contenedor principal ajustado en flujo vertical */
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: transparent; /* Evita cajas rígidas de fondo */
+    box-shadow: none;
+    overflow: visible;
+}
+
+/* ==================== BARRA DE NAVEGACIÓN Superior ==================== */
+.enlace-web {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 15px 0;
+    border-bottom: 1px solid #333333;
+    flex-wrap: wrap;
+}
+
+.enlace-web button {
+    background: #1e1e1e;
+    border: 1px solid #444444;
+    border-radius: 6px;
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.enlace-web button a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.enlace-web button:hover {
+    background-color: #e50914;
+    border-color: #e50914;
+}
+
+.enlace-web button.login,
+#btn-session {
+    background-color: #e50914;
+    border-color: #e50914;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.enlace-web button.login:hover,
+#btn-session:hover {
+    background-color: #b20710;
+    border-color: #b20710;
+}
+
+/* ==================== TARJETA DE PERFIL (CENTRAL) ==================== */
+.perfil-card {
+    background: #1e1e1e !important;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    width: 100%;
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.perfil-card h2 {
+    color: #e50914;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.perfil-card h3 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+#datos-usuario p {
+    margin: 12px 0;
+    color: #cccccc;
+    font-size: 1.05rem;
+}
+
+#datos-usuario span {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.boton-editar-perfil,
+.boton-cancelar-edicion {
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 18px;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.boton-editar-perfil {
+    margin-top: 8px;
+    background-color: #e50914;
+}
+
+.boton-editar-perfil:hover {
+    background-color: #b20710;
+}
+
+.form-editar-perfil {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.form-editar-perfil[hidden] {
+    display: none;
+}
+
+.form-editar-perfil label {
+    color: #cccccc;
+    font-size: 0.95rem;
+}
+
+.form-editar-perfil input {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 10px;
+    border: 1px solid #555555;
+    border-radius: 6px;
+    background: #121212;
+    color: #ffffff;
+    font: inherit;
+}
+
+.acciones-editar-perfil {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.boton-cancelar-edicion {
+    background-color: #444444;
+}
+
+.boton-cancelar-edicion:hover {
+    background-color: #333333;
+}
+
+/* ==================== PIE DE PÁGINA (FOOTER) ==================== */
+.footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 30px 0 15px 0;
+    border-top: 1px solid #333333;
+    text-align: center;
+    background: transparent;
+}
+
+.footer h4 {
+    color: #e50914;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+/* Normalización de enlaces del footer */
+.footer a {
+    color: #aaaaaa !important; /* Fuerza color claro sobre el azul predeterminado */
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+    display: inline-block;
+}
+
+.footer a:hover {
+    color: #ffffff !important;
+}
+
+.footer .redes {
+    margin: 20px 0;
+}
+
+.footer .social-networks {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer .social-networks a {
+    margin: 0;
+    display: inline-flex;
+}
+
+.footer .social-networks ion-icon {
+    font-size: 1.6rem;
+    color: #ffffff;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.footer .social-networks ion-icon:hover {
+    color: #e50914;
+    transform: scale(1.15);
+}
+
+.footer p {
+    color: #666666;
+    font-size: 0.8rem;
+    margin-top: 15px;
+}

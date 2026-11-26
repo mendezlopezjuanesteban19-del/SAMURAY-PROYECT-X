@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#d4af6a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Samuray">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="../IMAGENES/apple-touch-icon.png">
+    <link rel="icon" href="../IMAGENES/icon-192.png">
+    <title>Instalar Samuray Project X</title>
+    <style>
+        :root { color-scheme: dark; }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #14141c, #5c0b1a);
+            color: #fff;
+        }
+        main {
+            width: min(680px, calc(100% - 28px));
+            margin: 24px auto;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 18px;
+            background: rgba(20,20,28,.92);
+            box-shadow: 0 18px 45px rgba(0,0,0,.38);
+        }
+        .logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 24px;
+            object-fit: cover;
+            margin-bottom: 8px;
+        }
+        h1 { margin: 8px 0; color: #f1d9a0; }
+        #qr-app {
+            min-height: 230px;
+            display: grid;
+            place-items: center;
+            margin: 18px auto;
+        }
+        #qr-app canvas, #qr-app img {
+            max-width: 230px;
+            background: #fff;
+            padding: 8px;
+            border-radius: 10px;
+        }
+        .url {
+            overflow-wrap: anywhere;
+            padding: 12px;
+            border-radius: 8px;
+            background: #25252e;
+            color: #f1d9a0;
+        }
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 16px 0;
+        }
+        button, a.boton {
+            min-height: 44px;
+            border: 0;
+            border-radius: 9px;
+            padding: 11px 16px;
+            background: #d4af6a;
+            color: #14141c;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        button:disabled { opacity: .55; cursor: default; }
+        .instrucciones {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            text-align: left;
+        }
+        .instrucciones article {
+            padding: 14px;
+            border-radius: 10px;
+            background: #20202d;
+        }
+        .instrucciones ol { padding-left: 20px; }
+        @media (max-width: 560px) {
+            main { margin: 10px auto; padding: 18px 14px; }
+            .instrucciones { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <img class="logo" src="../IMAGENES/Samuray.jpg" alt="Samuray Project X">
+        <h1>Instala Samuray Project X</h1>
+        <p>Escanea el código QR desde Android o iPhone para abrir la aplicación.</p>
+
+        <div id="qr-app" aria-label="Código QR de instalación"></div>
+        <div class="url" id="url-instalar"></div>
+
+        <div class="acciones">
+            <button type="button" id="btn-instalar" hidden>Instalar aplicación</button>
+            <button type="button" id="btn-copiar">Copiar dirección</button>
+            <button type="button" id="btn-qr">Descargar QR</button>
+            <a class="boton" href="./index.html">Abrir sitio</a>
+        </div>
+
+        <section class="instrucciones">
+            <article>
+                <h2>Android / Chrome</h2>
+                <ol>
+                    <li>Abre la dirección QR con Chrome.</li>
+                    <li>Toca el menú de tres puntos.</li>
+                    <li>Selecciona "Instalar aplicación" o "Agregar a pantalla principal".</li>
+                </ol>
+            </article>
+            <article>
+                <h2>iPhone / Safari</h2>
+                <ol>
+                    <li>Abre la dirección QR con Safari.</li>
+                    <li>Toca el botón Compartir.</li>
+                    <li>Selecciona "Agregar a pantalla de inicio".</li>
+                </ol>
+            </article>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        const urlInstalacion = window.location.origin + window.location.pathname;
+        document.getElementById('url-instalar').textContent = urlInstalacion;
+
+        new QRCode(document.getElementById('qr-app'), {
+            text: urlInstalacion,
+            width: 230,
+            height: 230,
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        let eventoInstalacion = null;
+        window.addEventListener('beforeinstallprompt', event => {
+            event.preventDefault();
+            eventoInstalacion = event;
+            document.getElementById('btn-instalar').hidden = false;
+        });
+
+        document.getElementById('btn-instalar').addEventListener('click', async () => {
+            if (!eventoInstalacion) return;
+            eventoInstalacion.prompt();
+            await eventoInstalacion.userChoice;
+            eventoInstalacion = null;
+            document.getElementById('btn-instalar').hidden = true;
+        });
+
+        document.getElementById('btn-copiar').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(urlInstalacion);
+                alert('Dirección copiada.');
+            } catch (error) {
+                alert(urlInstalacion);
+            }
+        });
+
+        document.getElementById('btn-qr').addEventListener('click', () => {
+            const canvas = document.querySelector('#qr-app canvas');
+            const imagen = document.querySelector('#qr-app img');
+            const destino = canvas || imagen;
+            if (!destino) return;
+
+            const enlace = document.createElement('a');
+            enlace.download = 'samuray-qr.png';
+            enlace.href = canvas ? canvas.toDataURL('image/png') : destino.src;
+            enlace.click();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/CSS/registro_inicio.css">
+     <link rel="stylesheet" href="/CSS/index.css">
+     <link rel="stylesheet" href="https://cloudflare.com">
+    <title>Samuray Project X | Acceso</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js" integrity="sha512-plOdviVmws4Y3JAvbnpfKb2hVxKM1lCwsi3vmElYRj+tiDLffZ4FVUj5a8vyKJ9pIgl8JCAHEJ4D1iUKBecswg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+    <div class="fondo" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="container">
+
+        <!-- FORMULARIO DE INICIO DE SESIÓN -->
+        <div class="container-form">
+            <form class="sign-in" id="form-login">
+                <h2>Bienvenido de vuelta</h2>
+                <p class="sub">Accede a tu cuenta de la academia</p>
+                <div class="social-networks">
+                    <a href="https://www.instagram.com/academiasamurayprojectx?stkn=cWV3eHZvcDludnBw" target="_blank"><ion-icon name="logo-instagram"></ion-icon></a>
+                    <a href="https://www.facebook.com/share/1Hjdu64DuZ/" target="_blank"><ion-icon name="logo-facebook"></ion-icon></a>
+                    <a href="https://wa.me/573197833847" target="_blank"><ion-icon name="logo-whatsapp"></ion-icon></a>
+                    <a href="https://www.tiktok.com/@samurayprojectx" target="_blank"><ion-icon name="logo-tiktok"></ion-icon></a>
+                </div>
+                <div class="google-slot" id="google-login"></div>
+                <div class="divider"><span>o con tu correo</span></div>
+                <div class="container-input">
+                    <ion-icon name="mail-outline"></ion-icon>
+                    <input type="email" id="login-correo" placeholder="Correo" required>
+                </div>
+                <div class="container-input">
+                    <ion-icon name="lock-closed-outline"></ion-icon>
+                    <input type="password" id="login-password" placeholder="Contraseña" autocomplete="current-password" required>
+                    <button type="button" class="ver-pass" aria-label="Mostrar contraseña"><ion-icon name="eye-outline"></ion-icon></button>
+                </div>
+                <a href="#" class="olvido" id="link-olvido">¿Olvidaste tu contraseña?</a>
+                <button type="submit" class="button" id="btn-login-submit">Iniciar sesión</button>
+                <p class="cambio-movil">¿Aún no tienes cuenta? <a href="#" data-ir="registro">Regístrate</a></p>
+            </form>
+        </div>
+
+        <!-- FORMULARIO DE REGISTRO -->
+        <div class="container-form">
+            <form class="sing-up" id="form-registro">
+                <h2>Crea tu cuenta</h2>
+                <p class="sub">Únete a la familia Samuray</p>
+                <div class="social-networks">
+                    <a href="https://www.instagram.com/academiasamurayprojectx?stkn=cWV3eHZvcDludnBw" target="_blank"><ion-icon name="logo-instagram"></ion-icon></a>
+                    <a href="https://www.facebook.com/share/1Hjdu64DuZ/" target="_blank"><ion-icon name="logo-facebook"></ion-icon></a>
+                    <a href="https://wa.me/573197833847" target="_blank"><ion-icon name="logo-whatsapp"></ion-icon></a>
+                    <a href="https://www.tiktok.com/@samurayprojectx" target="_blank"><ion-icon name="logo-tiktok"></ion-icon></a>
+                </div>
+                <div class="google-slot" id="google-registro"></div>
+                <div class="divider"><span>o crea tu cuenta con correo</span></div>
+
+                <div class="container-input">
+                    <ion-icon name="person-outline"></ion-icon>
+                    <input type="text" id="reg-nombre" placeholder="Nombre" required>
+                </div>
+                <div class="container-input">
+                    <ion-icon name="call-outline"></ion-icon>
+                    <input type="tel" id="reg-telefono" placeholder="Teléfono">
+                </div>
+                <div class="container-input">
+                    <ion-icon name="mail-outline"></ion-icon>
+                    <input type="email" id="reg-correo" placeholder="Correo" required>
+                </div>
+                <div class="container-input">
+                    <ion-icon name="lock-closed-outline"></ion-icon>
+                    <input type="password" id="reg-password" placeholder="Contraseña (mín. 6 caracteres)" autocomplete="new-password" minlength="6" required>
+                    <button type="button" class="ver-pass" aria-label="Mostrar contraseña"><ion-icon name="eye-outline"></ion-icon></button>
+                </div>
+                <div class="container-input">
+                    <ion-icon name="ribbon-outline"></ion-icon>
+                    <select id="rol" required>
+                        <option value="" disabled selected>Selecciona un rol</option>
+                        <option value="estudiante">Estudiante</option>
+                        <option value="profesor">Profesor</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                    <div class="container-input" id="caja-codigo" style="display:none">
+                        <ion-icon name="key-outline"></ion-icon>
+                        <input type="password" id="reg-codigo" placeholder="Código de acceso del rol">
+                    </div>
+                </div>
+
+                <button type="submit" class="button" id="btn-registro-submit">Crear cuenta</button>
+                <p class="cambio-movil">¿Ya tienes cuenta? <a href="#" data-ir="login">Inicia sesión</a></p>
+            </form>
+        </div>
+
+        <div class="container-welcome">
+            <div class="welcome-sing-up welcome">
+                <div class="emblem"><img src="/IMAGENES/Samuray.jpg" class="emblem" alt=""></div>
+                <h3>¿Eres nuevo aquí?</h3>
+                <p>Crea tu cuenta y comienza tu camino en la academia: clases, calendario y mucho más.</p>
+                <button class="button" id="btn-sing-up">Registrarme</button>
+            </div>
+            <div class="welcome-sing-in welcome">
+                <div class="emblem"><img src="/IMAGENES/Samuray.jpg" class="emblem" alt=""></div>
+                <h3>¡Qué bueno verte!</h3>
+                <p>Si ya haces parte de Samuray Project X, entra con tu cuenta y continúa donde lo dejaste.</p>
+                <button class="button" id="bt-sing-in">Iniciar sesión</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL: RECUPERAR CONTRASEÑA -->
+    <div class="modal" id="modal-recuperar" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rec-titulo">
+            <button type="button" class="modal-cerrar" id="rec-cerrar" aria-label="Cerrar"><ion-icon name="close-outline"></ion-icon></button>
+
+            <form id="form-rec-1">
+                <div class="modal-icono"><ion-icon name="key-outline"></ion-icon></div>
+                <h2 id="rec-titulo">Recupera tu contraseña</h2>
+                <p class="sub">Escribe tu correo y te enviaremos un código de 6 dígitos.</p>
+                <div class="container-input">
+                    <ion-icon name="mail-outline"></ion-icon>
+                    <input type="email" id="rec-correo" placeholder="Correo" autocomplete="email" required>
+                </div>
+                <button type="submit" class="button" id="btn-rec-1">Enviar código</button>
+            </form>
+
+            <form id="form-rec-2" hidden>
+                <div class="modal-icono"><ion-icon name="shield-checkmark-outline"></ion-icon></div>
+                <h2>Revisa tu correo</h2>
+                <p class="sub" id="rec-info">Ingresa el código y elige tu nueva contraseña.</p>
+                <div class="container-input">
+                    <ion-icon name="keypad-outline"></ion-icon>
+                    <input type="text" id="rec-codigo" class="codigo" placeholder="000000" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+                </div>
+                <div class="container-input">
+                    <ion-icon name="lock-closed-outline"></ion-icon>
+                    <input type="password" id="rec-pass" placeholder="Nueva contraseña" minlength="6" autocomplete="new-password" required>
+                    <button type="button" class="ver-pass" aria-label="Mostrar contraseña"><ion-icon name="eye-outline"></ion-icon></button>
+                </div>
+                <div class="fuerza" id="rec-fuerza"><i></i><i></i><i></i><i></i></div>
+                <div class="container-input">
+                    <ion-icon name="lock-closed-outline"></ion-icon>
+                    <input type="password" id="rec-pass2" placeholder="Repite la contraseña" minlength="6" autocomplete="new-password" required>
+                </div>
+                <button type="submit" class="button" id="btn-rec-2">Cambiar contraseña</button>
+                <a href="#" class="olvido" id="rec-reenviar">Reenviar código</a>
+            </form>
+        </div>
+    </div>
+
+    <!-- Iconos Ion Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+
+    <!-- Scripts de la página -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="JS/auth.js"></script>
+    <script src="JS/notificaciones.js"></script>
+    <script src="JS/registro_inicio.js"></script>
+</body>
+</html>

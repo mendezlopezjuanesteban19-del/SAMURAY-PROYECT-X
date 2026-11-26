@@ -1,0 +1,14 @@
+{
+  "name": "samuray-server",
+  "version": "1.0.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "mysql2": "^3.9.0",
+    "sweetalert2": "^11.26.25"
+  }
+}
