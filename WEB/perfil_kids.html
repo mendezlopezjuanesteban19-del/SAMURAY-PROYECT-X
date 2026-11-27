@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samuray Proyect - Perfil Kids</title>
+    
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="/CSS/perfil_estudiante_kids.css">
+    <link rel="stylesheet" href="/CSS/index.css">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    
+    <!-- Iconos de Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+</head>
+<body data-clases-url="pagos_inscripcion.html" data-rol-etiqueta="ESTUDIANTE (KIDS)">
+
+    <div class="container">
+        <!-- Barra de navegación del perfil -->
+        <header class="enlace-web">
+            <button class="btn btn-secondary">
+                <a href="/WEB/calendario_kids.html">Calendario Kids</a>
+                <a href="/WEB/index.html">INICIO</a>
+            </button>
+            <button id="btn-actualizar" type="button"><a href="/WEB/ACTUALIZAR_PERFIL.html">Actualizar Datos del Perfil</a></button>
+            <button class="btn" onclick="cerrarSesion()">
+                Cerrar Sesión
+            </button>
+        </header>
+
+        <!-- Contenido Principal del Perfil Kids -->
+        <main class="content">
+            <h1 style="color: #e63946;">Perfil del Estudiante (Kids)</h1>
+            <img class="imagen-banner" src="/IMAGENES/grupo.JPG" alt="Samuray Proyect Banner">
+
+            <!-- Datos personales dinámicos -->
+            <div class="tarjeta-perfil" style="margin: 20px 0; padding: 20px; background-color: #161a1d; border-radius: 8px;">
+                <p><strong>Nombre:</strong> <span id="user-nombre">Cargando...</span></p>
+                <p><strong>Correo:</strong> <span id="user-correo">Cargando...</span></p>
+                <p><strong>Rol:</strong> <span id="user-rol">ESTUDIANTE (KIDS)</span></p>
+                <p><strong>Estado de Mensualidad:</strong> <span id="user-estado">Cargando...</span></p>
+            </div>
+
+
+            <!-- Sección de Suscripción o Clase Activa -->
+            <section class="seccion-suscripcion">
+                <h2>Estado de Suscripción</h2>
+                <div id="suscripcion-info" style="margin-top: 15px;">
+                    <p>Cargando información del grupo...</p>
+                </div>
+            </section>
+
+            <!-- Sección de información del Grupo -->
+            <section class="seccion-grupo" style="margin-top: 30px;">
+                <h2>Mi Grupo</h2>
+                <div id="grupo-info" style="margin-top: 15px;">
+                    <p>Cargando datos del grupo...</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Pie de página -->
+        <footer class="footer">
+            <h4>SAMURAY PROYECT</h4>
+            
+            <nav class="footer-links">
+                <a href="./clasesprogramadas.html">Clases Programadas</a>
+                <a href="./clasesint_avanzado.html">Clases INT/Avanzado</a>
+                <a href="./clasesiniciacion.html">Clases Iniciación</a>
+            </nav>
+
+            <div class="redes">
+                <div class="social-networks">
+                    <a href="https://www.instagram.com/academiasamurayprojectx?stkn=cWV3eHZvcDludnBw" target="_blank"><ion-icon name="logo-instagram" class="social-btn" data-platform="Instagram"></ion-icon></a>
+                    <a href="https://www.facebook.com/share/1Hjdu64DuZ/" target="_blank"><ion-icon name="logo-facebook" class="social-btn" data-platform="Facebook"></ion-icon></a>
+                    <a href="https://wa.me/573197833847" target="_blank"><ion-icon name="logo-whatsapp" class="social-btn" data-platform="WhatsApp"></ion-icon></a>
+                    <a href="https://www.tiktok.com/@samurayprojectx" target="_blank"><ion-icon name="logo-tiktok" class="social-btn" data-platform="TikTok"></ion-icon></a>
+                </div>
+            </div>
+
+            <p class="copyright">&#169; 2026 Samuray Proyect</p>
+        </footer>
+    </div>
+
+
+    <!-- Scripts de la página -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="JS/auth.js?v=3"></script>
+    <script src="JS/notificaciones.js"></script>
+    <script src="JS/perfil_estudiante.js?v=2"></script>
+</body>
+</html>

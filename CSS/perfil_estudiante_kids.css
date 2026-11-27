@@ -1,0 +1,132 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0d0f12;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 20px;
+}
+
+.enlace-web {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+.btn {
+    background: linear-gradient(135deg, #e63946, #d62828);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+}
+
+.btn a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid #e63946;
+}
+
+.btn-secondary:hover {
+    background: #e63946;
+}
+
+.content {
+    text-align: center;
+    margin: 60px 0;
+}
+
+.content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    color: #f1faee;
+}
+
+.footer {
+    background-color: #161a1d;
+    border-radius: 12px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid #2b2d42;
+}
+
+.footer h4 {
+    color: #e63946;
+    letter-spacing: 1.5px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.footer-links a {
+    color: #8d99ae;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #e63946;
+}
+
+.social-networks {
+    display: flex;
+    gap: 20px;
+}
+
+.social-networks ion-icon {
+    font-size: 1.8rem;
+    color: #f1faee;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.social-networks ion-icon:hover {
+    color: #e63946;
+    transform: translateY(-3px);
+}
+
+.copyright {
+    color: #6c757d;
+    font-size: 0.85rem;
+}

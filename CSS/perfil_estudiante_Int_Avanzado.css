@@ -1,0 +1,170 @@
+/* ==================== CONFIGURACIÓN BÁSICA Y FUENTE ==================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #121212;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ==================== NAVEGACIÓN ==================== */
+.enlace-web {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #333333;
+    flex-wrap: wrap;
+}
+
+.enlace-web button {
+    background: #1e1e1e;
+    border: 1px solid #444444;
+    border-radius: 6px;
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.enlace-web button a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.enlace-web button:hover {
+    background-color: #e50914;
+    border-color: #e50914;
+}
+
+.enlace-web button.login,
+#btn-session {
+    background-color: #e50914;
+    border-color: #e50914;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.enlace-web button.login:hover,
+#btn-session:hover {
+    background-color: #b20710;
+    border-color: #b20710;
+}
+
+/* ==================== TARJETA DE PERFIL Y SUSCRIPCIÓN ==================== */
+.perfil-card {
+    background: #1e1e1e !important;
+    border: 1px solid #333333;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+    transition: transform 0.3s ease;
+}
+
+.perfil-card h2 {
+    color: #e50914;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.perfil-card h3 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+#datos-usuario p {
+    margin: 10px 0;
+    color: #dddddd;
+}
+
+#datos-usuario span {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+#suscripcion-info a {
+    transition: color 0.3s;
+}
+
+#suscripcion-info a:hover {
+    color: #ffffff !important;
+}
+
+/* ==================== PIE DE PÁGINA / FOOTER ==================== */
+.footer {
+    margin-top: auto;
+    padding: 30px 0 10px 0;
+    border-top: 1px solid #333333;
+    text-align: center;
+}
+
+.footer h4 {
+    color: #e50914;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.footer a {
+    color: #888888;
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.footer a:hover {
+    color: #ffffff;
+}
+
+.footer .redes {
+    margin: 15px 0;
+}
+
+.footer .social-networks {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.footer .social-networks a {
+    margin: 0;
+}
+
+.footer .social-networks ion-icon {
+    font-size: 1.5rem;
+    color: #ffffff;
+    transition: color 0.3s, transform 0.2s;
+}
+
+.footer .social-networks ion-icon:hover {
+    color: #e50914;
+    transform: scale(1.1);
+}
+
+.footer p {
+    color: #666666;
+    font-size: 0.8rem;
+    margin-top: 10px;
+}

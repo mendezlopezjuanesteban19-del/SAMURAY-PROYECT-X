@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Música - Samuray Proyect</title>
+    <link rel="stylesheet" href="/CSS/musica.css">
+</head>
+<body data-music-player="true">
+    <main class="music-shell">
+        <header class="music-header">
+            <div>
+                <p class="eyebrow">SAMURAY PROYECT</p>
+                <h1>Mi música</h1>
+                <p class="music-help">Deja esta ventana abierta mientras navegas para que la música no se interrumpa.</p>
+            </div>
+            <a class="home-link" href="index.html" target="_blank" rel="noopener">Volver a la plataforma</a>
+        </header>
+
+        <section class="music-panel music-player" aria-labelledby="player-heading">
+            <h2 id="player-heading">Reproductor</h2>
+            <p id="music-now-playing" class="now-playing" aria-live="polite">Selecciona una canción de tu biblioteca.</p>
+            <audio id="music-audio" preload="metadata"></audio>
+            <video id="music-video" preload="metadata" playsinline controls hidden></video>
+            <div id="music-youtube-container" class="youtube-player-container" hidden>
+                <div id="music-youtube-player"></div>
+            </div>
+            <a id="music-youtube-open" target="_blank" rel="noopener noreferrer" hidden>Abrir en YouTube</a>
+            <div id="music-spotify-container" class="spotify-player-container" hidden>
+                <div id="music-spotify-player"></div>
+                <a id="music-spotify-open" target="_blank" rel="noopener noreferrer" hidden>Abrir en Spotify</a>
+            </div>
+            <div class="player-controls">
+                <button id="music-previous" type="button" aria-label="Canción anterior">Anterior</button>
+                <button id="music-play" type="button" aria-label="Reproducir música">Reproducir</button>
+                <button id="music-next" type="button" aria-label="Siguiente canción">Siguiente</button>
+            </div>
+            <div class="volume-controls">
+                <label for="music-volume">Volumen ambiental</label>
+                <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.15">
+                <span id="music-volume-value">15%</span>
+                <button id="music-mute" type="button" aria-pressed="false">Silenciar</button>
+                <small id="music-volume-help" hidden>El volumen de Spotify se controla desde el reproductor oficial.</small>
+            </div>
+            <p id="music-message" class="music-message" role="status"></p>
+        </section>
+
+        <section class="music-panel" aria-labelledby="add-heading">
+            <h2 id="add-heading">Agregar canción</h2>
+            <form id="music-form">
+                <label for="music-title">Título</label>
+                <input id="music-title" name="titulo" maxlength="150" required>
+
+                <label for="music-artist">Artista (opcional)</label>
+                <input id="music-artist" name="artista" maxlength="150">
+
+                <label for="music-source-type">Agregar desde</label>
+                <select id="music-source-type">
+                    <option value="url">URL directa de MP3/MP4 o canción de YouTube/Spotify</option>
+                    <option value="archivo">Archivo MP3 o MP4 (máximo 50 MB)</option>
+                </select>
+
+                <div id="music-url-fields">
+                    <label for="music-url">URL del archivo o video</label>
+                    <input id="music-url" type="url" placeholder="https://sitio.com/cancion.mp3, youtu.be/VIDEO_ID o open.spotify.com/track/ID">
+                    <small>YouTube y Spotify se reproducen con sus reproductores oficiales incrustados. La disponibilidad depende de los permisos del contenido y del servicio.</small>
+                </div>
+
+                <div id="music-file-fields" hidden>
+                    <label for="music-file">Archivo MP3 o MP4</label>
+                    <input id="music-file" type="file" accept=".mp3,.mp4,audio/mpeg,video/mp4">
+                </div>
+
+                <button id="music-add" type="submit">Agregar a mi biblioteca</button>
+            </form>
+        </section>
+
+        <section class="music-panel" aria-labelledby="playlist-heading">
+            <h2 id="playlist-heading">Mis playlists</h2>
+            <form id="playlist-form" class="playlist-create">
+                <label for="playlist-name">Crear playlist</label>
+                <input id="playlist-name" maxlength="100" required placeholder="Ej. Ensayo">
+                <button type="submit">Crear</button>
+            </form>
+            <div class="playlist-select-row">
+                <label for="playlist-select">Reproducir desde</label>
+                <select id="playlist-select">
+                    <option value="">Toda mi biblioteca</option>
+                </select>
+                <button id="playlist-delete" type="button" disabled>Eliminar playlist</button>
+            </div>
+        </section>
+
+        <section class="music-panel" aria-labelledby="library-heading">
+            <div class="library-heading">
+                <h2 id="library-heading">Mi biblioteca</h2>
+                <button id="music-refresh" type="button">Actualizar</button>
+            </div>
+            <ul id="music-library" class="music-library" aria-live="polite">
+                <li>Cargando canciones...</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="JS/auth.js?v=4"></script>
+    <script src="JS/notificaciones.js"></script>
+    <script src="JS/musica.js?v=5"></script>
+</body>
+</html>
